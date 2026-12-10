@@ -1,0 +1,66 @@
+# Floo MCP Server
+
+The Floo MCP (Model Context Protocol) Server connects your MCP-compatible AI assistant (for example VS Code, Cursor, Zed, or Claude Desktop) directly to Floo. Once connected, your assistant can build and run production web apps from within your editor, chat or CLI: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP.
+
+> [!TIP]
+> The main advantage of the Floo MCP Server is that it is a hosted remote server, so there is nothing to install or run locally. You point your client at one URL, authenticate, and your assistant gets tools for shipping and running real applications, not just reading data.
+
+## What you can do
+
+- Create and deploy production web apps with your agent.
+- Provision and query managed Postgres for your apps.
+- Set up sign-in for people and agents, scheduled jobs, and file storage.
+- Manage secrets and environment variables, and read logs for running apps.
+
+## Tools
+
+The server provides 40 tools that work across supported clients, covering:
+
+- App creation, deployment, and logs
+- Postgres databases and queries
+- Auth and users
+- Scheduled jobs (cron)
+- File storage
+- Secrets and environment variables
+
+## Get started
+
+1. Get a Floo API key: sign up at https://getfloo.com and create an API key for your account.
+
+2. Add the server to your client: copy the configuration snippet below into your client's MCP configuration. Floo uses Streamable HTTP, and the server URL is `https://api.getfloo.com/mcp`.
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FLOO_KEY}"
+      }
+    }
+  }
+}
+```
+
+Set the `FLOO_KEY` environment variable to your Floo API key before starting your client. The server also supports OAuth, so clients that support OAuth for remote MCP servers can sign you in instead of using a key.
+
+3. Restart and check: save the configuration, restart or reload your client, and set `FLOO_KEY` in the environment the client runs in. You should see "floo" listed as a connected MCP server in your client.
+
+> [!TIP]
+> Keep your API key in an environment variable rather than pasting it directly into a configuration file you might commit to version control.
+
+## Using the server
+
+After connecting, ask your assistant to use the Floo tools. Example prompts:
+
+- "Create a small notes app on Floo with a Postgres database."
+- "Deploy the app in this project to Floo and show me the live URL."
+- "Add a scheduled job that runs every morning at 9am."
+- "Show me the recent logs for my app."
+
+Your assistant will call MCP tools exposed by the Floo MCP Server and return results (live URLs, deploy status, query results, logs, and so on). You can then open the running app or continue iterating in the same chat.
+
+## Learn more
+
+- MCP guide and full setup: https://getfloo.com/docs/guides/mcp
+- Floo documentation: https://getfloo.com/docs
